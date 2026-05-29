@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white dark:bg-black text-gray-900 dark:text-gray-200;
+    font-family: 'Inter', sans-serif;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="8" fill="rgba(0,255,255,0.3)" /><circle cx="16" cy="16" r="4" fill="rgba(0,255,255,0.8)" /><circle cx="16" cy="16" r="2" fill="rgb(0,255,255)" /></svg>') 16 16, auto;
+  }
+
+  button, a, input, textarea, select {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="rgba(0,255,255,0.4)" /><circle cx="16" cy="16" r="5" fill="rgba(0,255,255,0.9)" /><circle cx="16" cy="16" r="3" fill="rgb(0,255,255)" /></svg>') 16 16, pointer;
+  }
+}
+
+@layer components {
+  /* Cyberpunk text glow effect */
+  .cyber-glow {
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5),
+                 0 0 20px rgba(0, 255, 255, 0.3);
+  }
+
+  .cyber-glow-hover {
+    transition: text-shadow 0.3s ease;
+  }
+
+  .cyber-glow-hover:hover {
+    text-shadow: 0 0 15px rgba(0, 255, 255, 0.7),
+                 0 0 30px rgba(0, 255, 255, 0.5);
+  }
+
+  /* Heading styles */
+  h1, h2, h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  /* Cyberpunk border effect */
+  .cyber-border {
+    @apply border-2 border-gray-300 dark:border-gray-600;
+    transition: border-color 0.3s ease;
+  }
+
+  .cyber-border:hover {
+    @apply dark:border-cyber-cyan border-cyber-cyan-dark;
+  }
+
+  /* Button styles */
+  .cyber-button {
+    @apply px-6 py-2 border-2 border-cyber-cyan dark:border-cyber-cyan text-cyber-cyan-dark dark:text-cyber-cyan
+           bg-transparent font-orbitron uppercase tracking-wider text-sm
+           transition-all duration-300;
+  }
+
+  .cyber-button:hover {
+    @apply bg-cyber-cyan dark:bg-cyber-cyan text-black;
+  }
+
+  /* Card styles */
+  .cyber-card {
+    @apply bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700
+           transition-all duration-300;
+  }
+
+  .cyber-card:hover {
+    @apply dark:border-cyber-cyan border-cyber-cyan-dark;
+  }
+
+  /* Tag styles */
+  .cyber-tag {
+    @apply inline-block px-3 py-1 text-xs
+           bg-gray-100 dark:bg-gray-800 
+           border border-gray-300 dark:border-cyber-cyan
+           text-gray-700 dark:text-cyber-cyan
+           uppercase tracking-wide;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
