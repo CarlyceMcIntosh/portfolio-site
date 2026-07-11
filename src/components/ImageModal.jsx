@@ -24,7 +24,7 @@ const ImageModal = ({ image, caption, onClose, onPrev, onNext, hasPrev, hasNext 
     >
       <button
         onClick={onClose}
-        className="absolute top-4 right-4 p-2 text-cyber-cyan hover:text-white transition-colors"
+        className="absolute top-4 right-4 p-2 text-accent-purple-light hover:text-white transition-colors"
         aria-label="Close modal"
       >
         <FiX className="w-8 h-8" />
@@ -36,7 +36,7 @@ const ImageModal = ({ image, caption, onClose, onPrev, onNext, hasPrev, hasNext 
             e.stopPropagation();
             onPrev();
           }}
-          className="absolute left-4 p-2 text-cyber-cyan hover:text-white transition-colors"
+          className="absolute left-4 p-2 text-accent-purple-light hover:text-white transition-colors"
           aria-label="Previous image"
         >
           <FiChevronLeft className="w-8 h-8" />
@@ -49,7 +49,7 @@ const ImageModal = ({ image, caption, onClose, onPrev, onNext, hasPrev, hasNext 
             e.stopPropagation();
             onNext();
           }}
-          className="absolute right-4 p-2 text-cyber-cyan hover:text-white transition-colors"
+          className="absolute right-4 p-2 text-accent-purple-light hover:text-white transition-colors"
           aria-label="Next image"
         >
           <FiChevronRight className="w-8 h-8" />
@@ -63,10 +63,10 @@ const ImageModal = ({ image, caption, onClose, onPrev, onNext, hasPrev, hasNext 
         <img
           src={image}
           alt={caption || "Project visualization"}
-          className="max-w-full max-h-[85vh] object-contain border-2 border-cyber-cyan"
+          className="max-w-full max-h-[60vh] object-contain border-2 border-accent-purple-light/50 rounded-lg"
         />
         {caption && (
-          <p className="mt-4 text-cyber-cyan text-sm uppercase tracking-wider font-orbitron">
+          <p className="mt-4 text-accent-purple-light text-sm uppercase tracking-wider font-semibold">
             {caption}
           </p>
         )}

@@ -8,11 +8,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        'cyber-cyan': '#00ffff',
-        'cyber-cyan-dark': '#00e5e5',
+        'accent-purple': '#9B2CFF',
+        'accent-purple-dark': '#7B1FE6',
+        'accent-purple-light': '#C77DFF',
+        'accent-purple-muted': '#B855FF',
+        'cyber-cyan': '#38bdf8',
+        'cyber-cyan-dark': '#0ea5e9',
+        'site-bg': '#080d1a',
+        'site-surface': '#0d1526',
+        'warm-bg': '#fafaf9',
+        'warm-surface': '#f5f5f4',
       },
       fontFamily: {
-        'orbitron': ['Orbitron', 'sans-serif'],
+        'heading': ['var(--font-heading)', 'sans-serif'],
         'inter': ['Inter', 'sans-serif'],
       },
       boxShadow: {

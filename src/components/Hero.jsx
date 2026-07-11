@@ -1,102 +1,69 @@
-import { FiChevronDown } from 'react-icons/fi';
-import { useEffect, useRef } from 'react';
+import { FiChevronDown, FiArrowRight } from 'react-icons/fi';
 
 const Hero = () => {
-  const canvasRef = useRef(null);
-  
-  const scrollToProjects = () => {
-    document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+  const scrollToSection = (id) => {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
   };
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext('2d');
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    const chars = '0123456789°NESW+-×÷[]{}|_<>,.·∙∆∇∑∫≈≠≤≥∞√πθλφψΩαβγδεζηθικλμνξοπρστυφχψω';
-    const fontSize = 14;
-    const columns = canvas.width / fontSize;
-    const drops = Array(Math.floor(columns)).fill(1);
-
-    function draw() {
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.fillStyle = 'rgba(0, 255, 255, 0.8)';
-      ctx.font = `${fontSize}px monospace`;
-
-      for (let i = 0; i < drops.length; i++) {
-        const text = chars[Math.floor(Math.random() * chars.length)];
-        const x = i * fontSize;
-        const y = drops[i] * fontSize;
-
-        ctx.fillText(text, x, y);
-
-        if (y > canvas.height && Math.random() > 0.975) {
-          drops[i] = 0;
-        }
-        drops[i]++;
-      }
-    }
-
-    const interval = setInterval(draw, 50);
-
-    const handleResize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-
-    window.addEventListener('resize', handleResize);
-    return () => {
-      clearInterval(interval);
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
 
   return (
     <section
       id="hero"
-      className="min-h-screen flex flex-col items-center justify-center px-6 bg-black relative overflow-hidden"
+      className="min-h-screen flex flex-col items-center justify-center px-6 bg-site-bg relative overflow-hidden"
     >
-      {/* Matrix Code Rain Background */}
-      <canvas
-        ref={canvasRef}
-        className="absolute inset-0 opacity-40"
-      />
+      {/* Blue-tinted dark background with indigo + blue radial hints */}
+      <div className="absolute inset-0 bg-gradient-to-br from-site-surface via-site-bg to-site-bg" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(129,140,248,0.10),transparent_60%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(96,165,250,0.07),transparent_60%)]" />
 
-      <div className="max-w-4xl mx-auto text-center relative z-10">
-        <h1 className="text-5xl md:text-7xl font-black uppercase mb-6
-                       text-cyber-cyan-dark dark:text-cyber-cyan
-                       dark:cyber-glow">
+      <div className="max-w-3xl mx-auto text-center relative z-10">
+        {/* Availability badge */}
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-8
+                        border border-indigo-400/30 bg-indigo-400/10
+                        text-indigo-300 text-sm tracking-wide">
+          <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />
+          Open to opportunities
+        </div>
+
+        <h1 className="text-5xl md:text-7xl font-black uppercase mb-5
+                       bg-gradient-to-r from-indigo-400 to-blue-400 bg-clip-text text-transparent">
           Carlyce McIntosh
         </h1>
-        
-        <p className="text-xl md:text-2xl font-orbitron uppercase tracking-widest mb-4
-                      text-gray-700 dark:text-gray-300">
-          Geospatial Data Analyst
-        </p>
-        
-        <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto">
-          Spatial Data Mining Portfolio
+
+        <p className="text-2xl md:text-3xl font-medium mb-4 text-gray-200">
+          Software Developer
         </p>
 
-        <button
-          onClick={scrollToProjects}
-          className="cyber-button"
-        >
-          View Projects
-        </button>
+        <p className="text-base md:text-lg text-gray-400 mb-10 max-w-xl mx-auto leading-relaxed">
+          Building full-stack web applications and geospatial tools.
+        </p>
+
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <button
+            onClick={() => scrollToSection('projects')}
+            className="cyber-button"
+          >
+            View Projects
+          </button>
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-6 py-2
+                       text-gray-400 hover:text-gray-200 text-sm tracking-wide
+                       border border-transparent hover:border-gray-600
+                       transition-all duration-300"
+          >
+            View Resume <FiArrowRight className="w-4 h-4" />
+          </a>
+        </div>
       </div>
 
       <button
-        onClick={scrollToProjects}
-        className="absolute bottom-8 animate-bounce text-cyber-cyan-dark dark:text-cyber-cyan z-10"
+        onClick={() => scrollToSection('about')}
+        className="absolute bottom-8 animate-bounce text-gray-600 hover:text-gray-400 z-10 transition-colors"
         aria-label="Scroll down"
       >
-        <FiChevronDown className="w-8 h-8" />
+        <FiChevronDown className="w-6 h-6" />
       </button>
     </section>
   );

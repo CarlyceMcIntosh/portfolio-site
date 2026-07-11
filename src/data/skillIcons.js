@@ -1,0 +1,70 @@
+import {
+  SiTypescript,
+  SiJavascript,
+  SiPython,
+  SiReact,
+  SiTailwindcss,
+  SiHtml5,
+  SiNodedotjs,
+  SiExpress,
+  SiSupabase,
+  SiMongodb,
+  SiMysql,
+  SiSqlite,
+  SiQgis,
+  SiGit,
+  SiGithub,
+} from 'react-icons/si';
+import { FiCode, FiGlobe, FiMap, FiBarChart2, FiBox, FiSmartphone } from 'react-icons/fi';
+
+export const skillIconMap = {
+  TypeScript: SiTypescript,
+  JavaScript: SiJavascript,
+  Python: SiPython,
+  React: SiReact,
+  'React Native': FiSmartphone,
+  'Tailwind CSS': SiTailwindcss,
+  'HTML/CSS': SiHtml5,
+  'Node.js': SiNodedotjs,
+  Express: SiExpress,
+  'REST APIs': FiGlobe,
+  Supabase: SiSupabase,
+  MongoDB: SiMongodb,
+  MySQL: SiMysql,
+  SQLite: SiSqlite,
+  QGIS: SiQgis,
+  GeoPandas: SiPython,
+  Rasterio: FiMap,
+  Matplotlib: FiBarChart2,
+  Git: SiGit,
+  GitHub: SiGithub,
+  'VS Code': FiCode,
+};
+
+export const skillColorMap = {
+  TypeScript: '#3178c6',
+  JavaScript: '#f7df1e',
+  Python: '#3776ab',
+  React: '#61dafb',
+  'React Native': '#38bdf8',
+  'Tailwind CSS': '#06b6d4',
+  'HTML/CSS': '#e34f26',
+  'Node.js': '#339933',
+  Express: '#888888',
+  'REST APIs': '#38bdf8',
+  Supabase: '#3ecf8e',
+  MongoDB: '#47a248',
+  MySQL: '#00758f',
+  SQLite: '#003b57',
+  QGIS: '#589632',
+  GeoPandas: '#3776ab',
+  Rasterio: '#38bdf8',
+  Matplotlib: '#11557c',
+  Git: '#f05032',
+  GitHub: '#e6edf3',
+  'VS Code': '#9ca3af',
+};
+
+export const getSkillIcon = (name) => skillIconMap[name] || FiBox;
+
+export const getSkillColor = (name) => skillColorMap[name] || '#9ca3af';

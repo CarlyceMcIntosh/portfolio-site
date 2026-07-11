@@ -1,65 +1,78 @@
-const OtherProjectCard = ({ project }) => {
+import { FiGithub, FiExternalLink, FiArrowUpRight } from 'react-icons/fi';
+
+const categories = {
+  'balance':  'Full-Stack · AI Integration',
+  'bycrissy': 'Full-Stack · Client Platform',
+};
+
+const OtherProjectCard = ({ project, index = 0 }) => {
+  const hasGithub = project.github && project.github !== '#';
+  const hasDemo = project.demo && project.demo !== '#';
+  const isInDev = !hasGithub && !hasDemo;
+  const num = String(index + 1).padStart(2, '0');
+  const category = categories[project.id] ?? 'Full-Stack';
+
   return (
-    <article className="cyber-card p-6 h-full flex flex-col">
-      <div className="mb-4 aspect-video bg-gray-200 dark:bg-gray-900 
-                     border-2 border-gray-300 dark:border-gray-600 
-                     flex items-center justify-center">
-        {project.image ? (
-          <img
-            src={project.image}
-            alt={project.title}
-            className="w-full h-full object-cover"
-          />
-        ) : (
-          <span className="text-gray-500 dark:text-gray-500 font-orbitron uppercase tracking-widest text-lg font-bold">
-            Coming Soon
-          </span>
-        )}
+    <article className="group border-t border-gray-200 dark:border-gray-800
+                        hover:border-indigo-400/50 dark:hover:border-indigo-400/30
+                        transition-colors duration-300 pt-8 pb-10">
+
+      {/* Top row: number + category */}
+      <div className="flex items-center justify-between mb-5">
+        <span className="text-xs font-mono text-gray-400 dark:text-gray-600">
+          {num}
+        </span>
+        <span className="text-xs font-medium text-gray-400 dark:text-gray-600 tracking-wide">
+          {category}
+        </span>
       </div>
 
-      <h3 className="text-xl font-bold uppercase mb-2
-                     text-cyber-cyan-dark dark:text-cyber-cyan font-orbitron">
+      {/* Title */}
+      <h3 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4 leading-snug
+                     group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors duration-300">
         {project.title}
       </h3>
 
-      <p className="text-gray-700 dark:text-gray-300 mb-4 flex-grow">
+      {/* Description — more substantial */}
+      <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-8 max-w-3xl">
         {project.description}
       </p>
 
-      <div className="flex flex-wrap gap-2 mb-4">
-        {project.stack.map((tech, index) => (
-          <span key={index} className="cyber-tag text-xs">
-            {tech}
-          </span>
-        ))}
-      </div>
+      {/* Bottom row: stack left, status + links right */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex flex-wrap gap-2">
+          {project.stack.map((tech, i) => (
+            <span key={i} className="cyber-tag">{tech}</span>
+          ))}
+        </div>
 
-      {(project.github || project.demo) && (
-        <div className="flex gap-3">
-          {project.github && project.github !== '#' && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-cyber-cyan-dark dark:text-cyber-cyan 
-                       hover:underline uppercase tracking-wide"
-            >
-              GitHub
+        <div className="flex items-center gap-4 flex-shrink-0">
+          {isInDev && (
+            <span className="inline-flex items-center gap-1.5 text-xs text-indigo-400">
+              <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />
+              In Development
+            </span>
+          )}
+          {hasGithub && (
+            <a href={project.github} target="_blank" rel="noopener noreferrer"
+               className="flex items-center gap-1 text-sm text-gray-400 hover:text-cyber-cyan-dark
+                          dark:hover:text-cyber-cyan transition-colors">
+              <FiGithub className="w-4 h-4" />
             </a>
           )}
-          {project.demo && project.demo !== '#' && (
-            <a
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-cyber-cyan-dark dark:text-cyber-cyan 
-                       hover:underline uppercase tracking-wide"
-            >
-              Demo
+          {hasDemo && (
+            <a href={project.demo} target="_blank" rel="noopener noreferrer"
+               className="flex items-center gap-1 text-sm text-gray-400 hover:text-cyber-cyan-dark
+                          dark:hover:text-cyber-cyan transition-colors">
+              <FiExternalLink className="w-4 h-4" />
             </a>
+          )}
+          {!isInDev && (
+            <FiArrowUpRight className="w-4 h-4 text-gray-300 dark:text-gray-600
+                                       group-hover:text-indigo-400 transition-colors duration-300" />
           )}
         </div>
-      )}
+      </div>
     </article>
   );
 };

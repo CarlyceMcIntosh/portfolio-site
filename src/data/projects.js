@@ -1,4 +1,43 @@
-export const spatialProjects = [
+export const softwareProjects = [
+  {
+    id: 'balance',
+    title: 'Balance — AI Chat Application',
+    description: 'Full-stack AI-powered journaling app with dual interaction modes (Reflect & Focus) and Canvas LMS integration.',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Express', 'Supabase', 'OpenAI API'],
+    image: null,
+    github: '#',
+    demo: '#',
+  },
+  {
+    id: 'bycrissy',
+    title: 'byCrissy Photography Client Gallery',
+    description: 'Custom photography platform with client authentication and private gallery management.',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Express', 'MongoDB', 'Cloudinary'],
+    image: null,
+    github: '#',
+    demo: '#',
+  },
+  {
+    id: 'wedding-site',
+    title: 'Client Wedding Website',
+    description: 'Custom wedding website built for a client.',
+    stack: ['React', 'Tailwind CSS'],
+    image: null,
+    github: '#',
+    demo: 'https://crystaldrewwedding.com',
+  },
+  {
+    id: 'ollie',
+    title: 'Ollie',
+    description: 'Project in progress.',
+    stack: ['React', 'TypeScript'],
+    image: null,
+    github: '#',
+    demo: '#',
+  },
+];
+
+export const gisProjects = [
   {
     id: 'manhattan-gis',
     title: 'Manhattan Interactive GIS Story Map',
@@ -18,7 +57,7 @@ export const spatialProjects = [
     description: 'Analyzed spatial patterns in 2023 county-level unemployment rates across New York using Global Moran\'s I and LISA cluster analysis.',
     tools: ['Python', 'GeoPandas', 'Spatial Statistics'],
     methods: ['Global Moran\'s I', 'LISA', 'Spatial Autocorrelation'],
-    findings: 'Detected weak but statistically significant positive spatial autocorrelation in 2023 county unemployment rates, with Global Moran’s I = 0.1300 and simulated p-value = 0.0120. Local analysis found that about 16.13% of locations had statistically significant clusters/outliers, mostly in southern New York.',
+    findings: 'Detected weak but statistically significant positive spatial autocorrelation in 2023 county unemployment rates, with Global Moran\'s I = 0.1300 and simulated p-value = 0.0120. Local analysis found that about 16.13% of locations had statistically significant clusters/outliers, mostly in southern New York.',
     tags: ['Spatial Statistics', 'Autocorrelation', 'LISA', 'Mapping'],
     images: [
       { src: '/images/unemployment-analysis/global-moran-scatterplot.png', caption: 'Global Moran\'s I Scatterplot' },
@@ -31,7 +70,7 @@ export const spatialProjects = [
     id: 'building-detection',
     title: 'Spatial AI Building Detection: Model Comparison Study',
     date: 'Spring 2026',
-    description: 'Compared U-Net, DeepLabV3, and SegFormer segmentation models for automated building detection using raster imagery and building footprint labels from an area inPurchase, NY.',
+    description: 'Compared U-Net, DeepLabV3, and SegFormer segmentation models for automated building detection using raster imagery and building footprint labels from an area in Purchase, NY.',
     tools: ['Python', 'Rasterio', 'GeoAI', 'GeoJSON', 'Deep Learning'],
     methods: ['U-Net', 'DeepLabV3', 'SegFormer', 'Semantic Segmentation'],
     findings: 'U-Net performed best, achieving the highest IoU of 0.726702 and Dice score of 0.825923, with the strongest visual match to the ground truth labels.',
@@ -42,26 +81,5 @@ export const spatialProjects = [
       { src: '/images/building-detection/deeplabv3-predicted-mask.png', caption: 'DeepLabV3 Predicted Mask' },
       { src: '/images/building-detection/segformer-predicted-mask.png', caption: 'SegFormer Predicted Mask' },
     ]
-  }
-];
-
-export const otherProjects = [
-  {
-    id: 'balance',
-    title: 'Balance — AI Chat Application',
-    description: 'Full-stack AI-powered journaling app with dual interaction modes (Reflect & Focus) and Canvas LMS integration.',
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Express', 'Supabase', 'OpenAI API'],
-    image: null,
-    github: '#',
-    demo: '#',
-  },
-  {
-    id: 'bycrissy',
-    title: 'byCrissy Photography Client Gallery',
-    description: 'Custom photography platform with client authentication and private gallery management.',
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Express', 'MongoDB', 'Cloudinary'],
-    image: null,
-    github: '#',
-    demo: '#',
   }
 ];

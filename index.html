@@ -1,11 +1,16 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Carlyce McIntosh - Geospatial Data Analyst Portfolio showcasing Spatial Data Mining projects" />
-    <title>Carlyce McIntosh | Spatial Data Mining Portfolio</title>
+    <meta name="description" content="Carlyce McIntosh - Software Developer specializing in full-stack web applications, with additional expertise in GIS and geospatial data analysis." />
+    <title>Carlyce McIntosh | Software Developer</title>
   </head>
   <body>
     <div id="root"></div>

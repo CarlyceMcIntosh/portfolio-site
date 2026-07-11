@@ -2,44 +2,43 @@ import ImageGallery from './ImageGallery';
 
 const ProjectCard = ({ project }) => {
   return (
-    <article className="cyber-card p-6 md:p-8 border-l-4 border-l-cyber-cyan-dark dark:border-l-cyber-cyan">
-      <div className="mb-6">
-        <h3 className="text-2xl md:text-3xl font-black uppercase mb-2
-                       text-cyber-cyan-dark dark:text-cyber-cyan">
-          {project.title}
-        </h3>
-        <p className="text-sm text-gray-500 dark:text-gray-400 uppercase tracking-wide">
-          {project.date}
-        </p>
+    <article className="cyber-card p-6 md:p-8 border-l-2 border-l-cyber-cyan">
+      <div className="mb-5">
+        <div className="flex items-baseline justify-between gap-4 mb-1 flex-wrap">
+          <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">
+            {project.title}
+          </h3>
+          <span className="text-xs text-gray-400 dark:text-gray-500 tracking-wide flex-shrink-0">
+            {project.date}
+          </span>
+        </div>
       </div>
 
       <p className="text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
         {project.description}
       </p>
 
-      <div className="space-y-4 mb-6">
+      <div className="grid sm:grid-cols-3 gap-4 mb-6 text-sm">
         <div>
-          <h4 className="text-sm font-orbitron uppercase tracking-wide text-cyber-cyan-dark dark:text-cyber-cyan mb-2">
+          <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-1.5">
             Tools
-          </h4>
+          </p>
           <p className="text-gray-600 dark:text-gray-400">
             {project.tools.join(', ')}
           </p>
         </div>
-
         <div>
-          <h4 className="text-sm font-orbitron uppercase tracking-wide text-cyber-cyan-dark dark:text-cyber-cyan mb-2">
+          <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-1.5">
             Methods
-          </h4>
+          </p>
           <p className="text-gray-600 dark:text-gray-400">
             {project.methods.join(', ')}
           </p>
         </div>
-
         <div>
-          <h4 className="text-sm font-orbitron uppercase tracking-wide text-cyber-cyan-dark dark:text-cyber-cyan mb-2">
+          <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-1.5">
             Key Findings
-          </h4>
+          </p>
           <p className="text-gray-600 dark:text-gray-400">
             {project.findings}
           </p>
@@ -69,9 +68,9 @@ const ProjectCard = ({ project }) => {
 
       {project.images && project.images.length > 0 && (
         <div>
-          <h4 className="text-sm font-orbitron uppercase tracking-wide text-gray-700 dark:text-gray-300 mb-4">
+          <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-4">
             Visualizations
-          </h4>
+          </p>
           <ImageGallery images={project.images} />
         </div>
       )}
