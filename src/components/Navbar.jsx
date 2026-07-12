@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { FiMenu, FiX, FiArrowRight } from 'react-icons/fi';
 const navItems = [
@@ -10,12 +10,15 @@ const navItems = [
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const navRef = useRef(null);
+  const scrollLockY = useRef(0);
   const navigate = useNavigate();
   const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -30,12 +33,22 @@ const Navbar = () => {
       if (e.key === 'Escape') setIsMenuOpen(false);
     };
 
-    document.addEventListener('keydown', handleEscape);
+    scrollLockY.current = window.scrollY;
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${scrollLockY.current}px`;
+    document.body.style.left = '0';
+    document.body.style.right = '0';
     document.body.style.overflow = 'hidden';
 
+    document.addEventListener('keydown', handleEscape);
     return () => {
       document.removeEventListener('keydown', handleEscape);
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
       document.body.style.overflow = '';
+      window.scrollTo(0, scrollLockY.current);
     };
   }, [isMenuOpen]);
 
@@ -45,14 +58,14 @@ const Navbar = () => {
     const scroll = () => {
       const element = document.getElementById(id);
       if (!element) return;
-      
-      const navbarHeight = 40;
+
+      const navbarHeight = navRef.current?.offsetHeight ?? 72;
       const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - navbarHeight;
+      const offsetPosition = elementPosition + window.scrollY - navbarHeight;
 
       window.scrollTo({
         top: offsetPosition,
-        behavior: 'smooth'
+        behavior: 'smooth',
       });
     };
 
@@ -79,10 +92,11 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300
+      ref={navRef}
+      className={`site-navbar fixed top-0 left-0 right-0 z-50 transition-all duration-300
                   border-b border-accent-purple/20 dark:border-accent-purple/25 ${
         isScrolled || isMenuOpen
-          ? 'bg-white/95 dark:bg-black/95'
+          ? 'bg-white/95 dark:bg-black/95 backdrop-blur-sm'
           : 'bg-transparent'
       }`}
     >

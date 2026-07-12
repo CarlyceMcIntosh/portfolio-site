@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { FiArrowRight, FiDownload } from 'react-icons/fi';
+import { FiArrowRight, FiFileText } from 'react-icons/fi';
 import HeroProjectCards from './HeroProjectCards';
+import ResumeModal from './ResumeModal';
 import SocialIcons from './SocialIcons';
 import TypingName from './TypingName';
 
 const HeroE = () => {
   const [nameTyped, setNameTyped] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
 
   const scrollToSection = (id) => {
     document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
@@ -63,7 +65,7 @@ const HeroE = () => {
             <div className="max-w-xl md:max-w-2xl">
 
               <p
-                className="fade-up hero-eyebrow text-xs font-semibold tracking-[0.2em] uppercase mb-5"
+                className="fade-up hero-eyebrow text-sm md:text-base font-semibold tracking-[0.2em] uppercase mb-5"
                 style={{ animationDelay: '0.1s' }}
               >
                 Hi, I&apos;m
@@ -91,18 +93,18 @@ const HeroE = () => {
                   onClick={() => scrollToSection('projects')}
                   className="hero-cta-primary"
                 >
-                  View Projects <FiArrowRight className="w-4 h-4" />
+                  View My Work <FiArrowRight className="w-4 h-4" />
                 </button>
-                <a
-                  href="/resume.pdf"
-                  download="Carlyce_McIntosh_Resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={() => setResumeOpen(true)}
                   className="btn-secondary"
                 >
-                  Download Resume <FiDownload className="w-4 h-4" />
-                </a>
+                  View Resume <FiFileText className="w-4 h-4" />
+                </button>
               </div>
+
+              {resumeOpen && <ResumeModal onClose={() => setResumeOpen(false)} />}
 
               <div {...withReveal('0.4s', 'mt-6')}>
                 <SocialIcons variant="hero" />

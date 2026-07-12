@@ -1,4 +1,5 @@
-import { Routes, Route } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import DarkModeToggle from './components/DarkModeToggle';
 import Navbar from './components/Navbar';
 import HeroE from './components/HeroE';
@@ -10,20 +11,32 @@ import Footer from './components/Footer';
 import GISPage from './pages/GISPage';
 
 function HomePage() {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
-    <div className="min-h-screen">
+    <>
       <Navbar />
-      <HeroE />
-      <About />
-      <FeaturedProjects />
-      <Contact />
-      <ProjectsSectionBanner />
-      <Footer />
-    </div>
+      <div className="min-h-screen">
+        <HeroE />
+        <About />
+        <FeaturedProjects />
+        <Contact />
+        <ProjectsSectionBanner />
+        <Footer />
+      </div>
+    </>
   );
 }
 
 function App() {
+  const location = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
   return (
     <>
       <div

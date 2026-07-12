@@ -7,14 +7,15 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4.5rem;
     --font-heading: 'Space Grotesk', sans-serif;
+    --navbar-height: 4.5rem;
   }
 
   #about,
   #projects,
   #contact {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: var(--navbar-height);
   }
 
   h1,
@@ -30,10 +31,19 @@
   body {
     @apply bg-white text-gray-900 dark:text-gray-200;
     font-family: 'Inter', sans-serif;
+    overflow-x: clip;
   }
 
   .dark body {
     background-color: #080d1a;
+  }
+
+  .site-navbar {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .site-navbar > div {
+    min-height: 4.5rem;
   }
 }
 
@@ -478,16 +488,16 @@
   }
 
   .about-education-school {
-    @apply text-sm font-semibold text-gray-900 dark:text-white leading-snug;
+    @apply text-[0.9375rem] md:text-base font-semibold text-gray-900 dark:text-white leading-snug;
   }
 
   .about-education-degree,
   .about-education-minor {
-    @apply text-xs text-gray-600 dark:text-gray-300 mt-1 leading-snug;
+    @apply text-sm text-gray-600 dark:text-gray-300 mt-1 leading-snug;
   }
 
   .about-education-year {
-    @apply text-[11px] font-medium mt-2
+    @apply text-xs font-medium mt-2
            text-accent-purple-dark/90 dark:text-accent-purple-light/90;
   }
 
@@ -505,7 +515,7 @@
 
   .about-bio-lead,
   .about-bio-body {
-    @apply text-sm md:text-[0.9375rem] text-gray-600 dark:text-gray-400;
+    @apply text-[0.9375rem] md:text-base text-gray-600 dark:text-gray-400;
   }
 
   .about-split-left-divider {
