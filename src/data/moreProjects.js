@@ -1,9 +1,9 @@
 export const moreProjects = [
   {
-    id: 'bycrissy',
-    title: 'byCrissy Photography Portal',
+    id: 'photography-workflow-platform',
+    title: 'Photography Workflow Platform',
     description:
-      'A private photography portal designed for clients to securely access their galleries while giving the photographer tools to upload, organize, and manage image collections.',
+      'A full-stack photography workflow platform with state-driven project management, multi-user authorization, and secure client collaboration. Features authentication, RESTful API with automated testing, and real-time data synchronization for managing projects from booking through final delivery.',
     status: 'in-progress',
     stack: ['React', 'TypeScript', 'Node.js', 'MongoDB', 'Cloudinary'],
     links: {
