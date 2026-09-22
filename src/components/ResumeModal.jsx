@@ -43,7 +43,7 @@ const ResumeModal = ({ onClose }) => {
         </div>
 
         <iframe
-          src="/resume.pdf"
+          src="/Carlyce_McIntosh_Resume.pdf"
           title="Carlyce McIntosh Resume"
           className="h-full w-full flex-1 bg-white"
         />

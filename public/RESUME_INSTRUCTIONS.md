@@ -2,15 +2,15 @@
 
 Place your resume PDF file in this folder with the name:
 
-**`resume.pdf`**
+**`Carlyce_McIntosh_Resume.pdf`**
 
-The Resume button in the navigation bar will automatically open this file in a new tab.
+The View Resume button will open this file in a popup on the site.
 
 ## Steps:
 
 1. Export your resume as a PDF
-2. Rename it to `resume.pdf`
+2. Name it `Carlyce_McIntosh_Resume.pdf`
 3. Place it in this `public/` folder
 4. Done! The link will work automatically
 
-The file path should be: `/Users/carlycemcintosh/Personal Website/public/resume.pdf`
+The file path should be: `/Users/carlycemcintosh/Personal Website/public/Carlyce_McIntosh_Resume.pdf`
