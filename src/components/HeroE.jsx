@@ -1,13 +1,11 @@
 import { useState } from 'react';
-import { FiArrowRight, FiFileText } from 'react-icons/fi';
+import { FiArrowRight } from 'react-icons/fi';
 import HeroProjectCards from './HeroProjectCards';
-import ResumeModal from './ResumeModal';
 import SocialIcons from './SocialIcons';
 import TypingName from './TypingName';
 
 const HeroE = () => {
   const [nameTyped, setNameTyped] = useState(false);
-  const [resumeOpen, setResumeOpen] = useState(false);
 
   const scrollToSection = (id) => {
     document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
@@ -95,16 +93,7 @@ const HeroE = () => {
                 >
                   View My Work <FiArrowRight className="w-4 h-4" />
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setResumeOpen(true)}
-                  className="btn-secondary"
-                >
-                  View Resume <FiFileText className="w-4 h-4" />
-                </button>
               </div>
-
-              {resumeOpen && <ResumeModal onClose={() => setResumeOpen(false)} />}
 
               <div {...withReveal('0.4s', 'mt-6')}>
                 <SocialIcons variant="hero" />
