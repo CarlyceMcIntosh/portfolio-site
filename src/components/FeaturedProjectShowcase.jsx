@@ -10,6 +10,7 @@ const FeaturedProjectShowcase = ({ project, reverse = false }) => {
   const hasViewProject = hasProjectLink(links.viewProject);
   const hasGithub = hasProjectLink(links.github);
   const hasDemo = isProjectLinkLive(links.demo);
+  const hasAnyAction = hasDemo || hasViewProject || hasGithub;
   const demoLabel = links.demoLabel || 'Live Demo';
   const demoIsPrimary =
     hasDemo && !isProjectLinkLive(links.viewProject) && !isProjectLinkLive(links.github);
@@ -41,7 +42,7 @@ const FeaturedProjectShowcase = ({ project, reverse = false }) => {
     </a>
   );
 
-  const actions = (
+  const actions = hasAnyAction ? (
     <div className="featured-project-actions">
       {demoIsPrimary && demoButton}
       {hasViewProject &&
@@ -80,7 +81,7 @@ const FeaturedProjectShowcase = ({ project, reverse = false }) => {
         ))}
       {!demoIsPrimary && demoButton}
     </div>
-  );
+  ) : null;
 
   const isOllieProject = isCaseStudyLayout && project.id === 'ollie';
   const ollieLayout = project.ollieLayout || 'two-column-story';
@@ -142,7 +143,7 @@ const FeaturedProjectShowcase = ({ project, reverse = false }) => {
               </div>
             </div>
 
-            {/* Right: App Highlights with TestFlight - Card */}
+            {/* Right: App Highlights - Card */}
             <div className="lg:pt-8">
               <div className="border border-accent-purple-dark/20 dark:border-accent-purple-light/20 rounded-2xl p-6 bg-white/50 dark:bg-gray-800/30 backdrop-blur-sm">
                 <p className="text-sm font-bold tracking-wide mb-5 text-accent-purple-dark dark:text-accent-purple-light uppercase">
@@ -175,9 +176,11 @@ const FeaturedProjectShowcase = ({ project, reverse = false }) => {
                   </div>
                 </div>
                 
-                <div className="pt-4 border-t border-accent-purple-dark/10 dark:border-accent-purple-light/10">
-                  {actions}
-                </div>
+                {actions && (
+                  <div className="pt-4 border-t border-accent-purple-dark/10 dark:border-accent-purple-light/10">
+                    {actions}
+                  </div>
+                )}
               </div>
             </div>
           </div>

@@ -96,8 +96,7 @@ const ollieBase = {
   links: {
     viewProject: null,
     github: null,
-    demo: 'https://testflight.apple.com/join/2G5jbb7r',
-    demoLabel: 'Open TestFlight Preview',
+    demo: null,
   },
 };
 
