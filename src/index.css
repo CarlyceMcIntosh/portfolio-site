@@ -14,7 +14,8 @@
 
   #about,
   #projects,
-  #contact {
+  #contact,
+  .featured-project-showcase[id] {
     scroll-margin-top: var(--navbar-height);
   }
 

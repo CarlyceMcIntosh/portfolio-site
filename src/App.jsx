@@ -9,10 +9,28 @@ import FeaturedProjects from './components/FeaturedProjects';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import GISPage from './pages/GISPage';
+import {
+  scrollToLocationHash,
+  scrollToSectionByIdWhenReady,
+} from './utils/scrollToSection';
 
 function HomePage() {
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const hash = window.location.hash;
+
+    if (hash) {
+      const id = hash.replace(/^#/, '');
+      scrollToSectionByIdWhenReady(id);
+    } else {
+      window.scrollTo(0, 0);
+    }
+
+    const onHashChange = () => {
+      scrollToLocationHash(window.location.hash);
+    };
+
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
   return (
@@ -34,7 +52,13 @@ function App() {
   const location = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (location.pathname !== '/') {
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (!location.hash) {
+      window.scrollTo(0, 0);
+    }
   }, [location.pathname]);
 
   return (

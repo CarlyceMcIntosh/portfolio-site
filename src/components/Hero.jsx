@@ -45,7 +45,7 @@ const Hero = () => {
             View Projects
           </button>
           <a
-            href="/resume.pdf"
+            href="/Carlyce_McIntosh_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-6 py-2

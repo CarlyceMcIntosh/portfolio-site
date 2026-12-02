@@ -30,7 +30,7 @@ const HeroB = ({ scrollToSection }) => {
             View Projects
           </button>
           <a
-            href="/resume.pdf"
+            href="/Carlyce_McIntosh_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-sm text-gray-500

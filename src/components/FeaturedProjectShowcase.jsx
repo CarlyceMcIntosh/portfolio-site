@@ -90,7 +90,7 @@ const FeaturedProjectShowcase = ({ project, reverse = false }) => {
     // OPTION 1: PHONES AS HERO
     if (ollieLayout === 'phones-hero') {
       return (
-        <article className="featured-project-showcase">
+        <article id={project.id} className="featured-project-showcase">
           <header className="featured-project-centered-header text-center mb-12">
             {project.label && <p className="featured-project-label">{project.label}</p>}
             <h3 className="featured-project-title">{project.title}</h3>
@@ -188,7 +188,7 @@ const FeaturedProjectShowcase = ({ project, reverse = false }) => {
     // OPTION 2: STACK BESIDE TITLE
     if (ollieLayout === 'stack-beside-title') {
       return (
-        <article className="featured-project-showcase">
+        <article id={project.id} className="featured-project-showcase">
           <header className="featured-project-centered-header grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-8 lg:gap-12 mb-12">
             <div>
               {project.label && <p className="featured-project-label">{project.label}</p>}
@@ -246,7 +246,7 @@ const FeaturedProjectShowcase = ({ project, reverse = false }) => {
 
     // OPTION 3: TWO-COLUMN STORY (DEFAULT)
     return (
-      <article className="featured-project-showcase">
+      <article id={project.id} className="featured-project-showcase">
         <header className="featured-project-centered-header text-center mb-12">
           {project.label && <p className="featured-project-label">{project.label}</p>}
           <h3 className="featured-project-title">{project.title}</h3>
@@ -295,7 +295,7 @@ const FeaturedProjectShowcase = ({ project, reverse = false }) => {
 
   // Default rendering for non-Ollie projects
   return (
-    <article className="featured-project-showcase">
+    <article id={project.id} className="featured-project-showcase">
       {isOllieProject && (
         <header className="featured-project-centered-header grid grid-cols-1 lg:grid-cols-[60fr_40fr] gap-8 lg:gap-12">
           <div>
