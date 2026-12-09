@@ -1572,6 +1572,39 @@
     @apply mt-0 mb-3;
   }
 
+  .laptop-slideshow-controls {
+    @apply relative z-[1] mt-6 flex flex-col items-center gap-3;
+  }
+
+  .laptop-slideshow-nav {
+    @apply flex items-center gap-3;
+  }
+
+  .laptop-slideshow-btn {
+    @apply flex h-10 w-10 items-center justify-center rounded-full
+           bg-accent-purple-dark/10 dark:bg-accent-purple-light/10
+           text-accent-purple-dark dark:text-accent-purple-light
+           transition-all duration-200
+           hover:bg-accent-purple-dark/20 dark:hover:bg-accent-purple-light/20
+           hover:scale-105
+           active:scale-95;
+  }
+
+  .laptop-slideshow-indicator {
+    @apply text-center text-sm font-medium leading-tight
+           text-gray-700 dark:text-gray-300;
+  }
+
+  .laptop-slideshow-gallery-btn {
+    @apply flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold
+           bg-accent-purple-dark/10 dark:bg-accent-purple-light/10
+           text-accent-purple-dark dark:text-accent-purple-light
+           border border-accent-purple-dark/20 dark:border-accent-purple-light/20
+           transition-all duration-200
+           hover:bg-accent-purple-dark/20 dark:hover:bg-accent-purple-light/20
+           hover:border-accent-purple-dark/30 dark:hover:border-accent-purple-light/30;
+  }
+
   @media (min-width: 1024px) {
     .featured-project-preview--laptop-showcase {
       max-width: 100%;

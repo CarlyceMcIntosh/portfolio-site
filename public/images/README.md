@@ -32,6 +32,12 @@ Place your project images in the corresponding folders below. The current setup 
 - Model comparison results
 - Performance metrics chart
 
+### HomeRentalHub
+`homerentalhub/`
+- Landlord dashboard view
+- Applicant form step (filled with fictional data)
+- Landlord review screen
+
 ### Other Projects
 `other-projects/`
 - Balance app screenshot

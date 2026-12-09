@@ -1,3 +1,5 @@
+import SkillPill from './aboutSkills/SkillPill';
+
 const FeaturedProjectCaseStudyContent = ({ project, actions, reverse = false, hideHeader = false, hideStack = false }) => {
   const { label, title, description, teamNote, aboutLabel, aboutText, badges, keyFeatures, role, stack, stackDetails, stackLayout, stackGroups } =
     project;
@@ -61,9 +63,7 @@ const FeaturedProjectCaseStudyContent = ({ project, actions, reverse = false, hi
                   <p className="featured-project-built-heading">Built with</p>
                   <ul className="featured-project-built-pills" aria-label="Technologies used">
                     {stack.map((item) => (
-                      <li key={item} className="featured-project-built-pill">
-                        {item}
-                      </li>
+                      <SkillPill key={item} name={item} variant="default" showIcon={true} />
                     ))}
                   </ul>
                   {stackDetails?.length > 0 && (
@@ -136,9 +136,7 @@ const FeaturedProjectCaseStudyContent = ({ project, actions, reverse = false, hi
                   <p className="featured-project-built-heading">Built with</p>
                   <ul className="featured-project-built-pills" aria-label="Technologies used">
                     {stack.map((item) => (
-                      <li key={item} className="featured-project-built-pill">
-                        {item}
-                      </li>
+                      <SkillPill key={item} name={item} variant="default" showIcon={true} />
                     ))}
                   </ul>
                   {stackDetails?.length > 0 && (

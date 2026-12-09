@@ -11,7 +11,7 @@ const OLLIE_LAYOUT = 'phones-hero';  // ← CHANGE THIS LINE
 const ollieBase = {
   id: 'ollie',
   contentLayout: 'case-study',
-  label: '01 / Mobile Build',
+  label: '02 / Mobile Build',
   title: 'Ollie',
   description:
     'AI-powered productivity app that helps users turn natural language into organized tasks, reminders, and actionable plans.',
@@ -120,11 +120,69 @@ const ollieProject = {
 };
 
 export const featuredProjects = [
+  {
+    id: 'HomeRentalHub',
+    contentLayout: 'case-study',
+    label: '01 / Full-Stack Client Build',
+    title: 'HomeRentalHub',
+    description:
+      'I built and deployed HomeRentalHub for a NYC landlord to collect and review rental applications. Applicants complete a guided online form, and landlords can review submissions, update their status, and export applications as PDFs.',
+    role: {
+      title: 'What I Built',
+      bullets: [
+        'Built a multi-step rental application form with validation shared between the frontend and API.',
+        'Designed a landlord dashboard that surfaces applications waiting for review, with status filters and a starred view.',
+        'Added property assignment and PDF export, and wrote automated tests for form validation and API submission.',
+      ],
+    },
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'PostgreSQL', 'Supabase'],
+    frame: 'laptop',
+    previewLayout: 'laptop-showcase',
+    previewBackdrop: 'spotlight',
+    enableSlideshow: true,
+    autoAdvanceInterval: 3500, // Auto-advance every 3.5 seconds
+    galleryLabel: 'View App Previews',
+    preview: {
+      video: null,
+      poster: '/images/homerentalhub/landlord-dashboard.png',
+      image: '/images/homerentalhub/landlord-dashboard.png',
+      alt: 'HomeRentalHub landlord dashboard',
+      contentFit: 'cover',
+      objectPosition: 'center top',
+    },
+    screenshots: [
+      {
+        src: '/images/homerentalhub/landlord-dashboard.png',
+        caption: 'Landlord dashboard',
+      },
+      {
+        src: '/images/homerentalhub/landlord-review.png',
+        caption: 'Landlord review screen',
+      },
+      {
+        src: '/images/homerentalhub/landlord-review2.png',
+        caption: 'Application details',
+      },
+      {
+        src: '/images/homerentalhub/applicant-form-start.png',
+        caption: 'Applicant form start',
+      },
+      {
+        src: '/images/homerentalhub/applicant-form.png',
+        caption: 'Applicant form step',
+      },
+    ],
+    links: {
+      viewProject: null,
+      github: null,
+      demo: null,
+    },
+  },
   ollieProject,
   {
     id: 'wedding-site',
     contentLayout: 'case-study',
-    label: '02 / Client Build',
+    label: '03 / Client Build',
     title: 'Wedding Website',
     description:
       'A polished client wedding site with responsive sections for event details, travel, registry, and Q&A.',
@@ -162,7 +220,7 @@ export const featuredProjects = [
   {
     id: 'balance',
     contentLayout: 'case-study',
-    label: '03 / Full-Stack Build',
+    label: '04 / Full-Stack Build',
     title: 'Balance',
     description:
       'A full-stack AI platform with Reflect and Focus modes, combining guided journaling, study planning, and session history into one student support experience.',

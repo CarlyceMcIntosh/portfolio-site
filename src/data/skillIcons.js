@@ -7,7 +7,9 @@ import {
   SiHtml5,
   SiNodedotjs,
   SiExpress,
+  SiExpo,
   SiSupabase,
+  SiPostgresql,
   SiMongodb,
   SiMysql,
   SiSqlite,
@@ -15,7 +17,7 @@ import {
   SiGit,
   SiGithub,
 } from 'react-icons/si';
-import { FiCode, FiGlobe, FiMap, FiBarChart2, FiBox, FiSmartphone } from 'react-icons/fi';
+import { FiCode, FiGlobe, FiMap, FiBarChart2, FiBox, FiSmartphone, FiZap } from 'react-icons/fi';
 
 export const skillIconMap = {
   TypeScript: SiTypescript,
@@ -27,8 +29,10 @@ export const skillIconMap = {
   'HTML/CSS': SiHtml5,
   'Node.js': SiNodedotjs,
   Express: SiExpress,
+  Expo: SiExpo,
   'REST APIs': FiGlobe,
   Supabase: SiSupabase,
+  PostgreSQL: SiPostgresql,
   MongoDB: SiMongodb,
   MySQL: SiMysql,
   SQLite: SiSqlite,
@@ -36,6 +40,7 @@ export const skillIconMap = {
   GeoPandas: SiPython,
   Rasterio: FiMap,
   Matplotlib: FiBarChart2,
+  'Gemini API': FiZap,
   Git: SiGit,
   GitHub: SiGithub,
   'VS Code': FiCode,
@@ -51,8 +56,10 @@ export const skillColorMap = {
   'HTML/CSS': '#e34f26',
   'Node.js': '#339933',
   Express: '#888888',
+  Expo: '#000020',
   'REST APIs': '#38bdf8',
   Supabase: '#3ecf8e',
+  PostgreSQL: '#336791',
   MongoDB: '#47a248',
   MySQL: '#00758f',
   SQLite: '#003b57',
@@ -60,6 +67,7 @@ export const skillColorMap = {
   GeoPandas: '#3776ab',
   Rasterio: '#38bdf8',
   Matplotlib: '#11557c',
+  'Gemini API': '#8e44ad',
   Git: '#f05032',
   GitHub: '#e6edf3',
   'VS Code': '#9ca3af',

@@ -4,6 +4,7 @@ import DualPhonePreview from './DualPhonePreview';
 import FeaturedProjectCaseStudyContent from './FeaturedProjectCaseStudyContent';
 import LaptopShowcasePreview from './LaptopShowcasePreview';
 import ProjectPreviewFrame from './ProjectPreviewFrame';
+import SkillPill from './aboutSkills/SkillPill';
 
 const FeaturedProjectShowcase = ({ project, reverse = false }) => {
   const { links, stack } = project;
@@ -115,22 +116,11 @@ const FeaturedProjectShowcase = ({ project, reverse = false }) => {
 
               <div className="border border-accent-purple-dark/20 dark:border-accent-purple-light/20 rounded-2xl p-6 bg-white/50 dark:bg-gray-800/30 backdrop-blur-sm">
                 <p className="text-sm font-bold tracking-wide mb-4 text-accent-purple-dark dark:text-accent-purple-light uppercase">
-                  Tech Stack
+                  Built with
                 </p>
                 <ul className="flex flex-wrap gap-2.5">
                   {stack.map((item) => (
-                    <li 
-                      key={item} 
-                      className="px-4 py-2.5 text-sm font-semibold rounded-lg
-                                 bg-gradient-to-br from-accent-purple-dark/10 to-accent-purple-light/10
-                                 dark:from-accent-purple-dark/20 dark:to-accent-purple-light/20
-                                 border border-accent-purple-dark/25 dark:border-accent-purple-light/25
-                                 text-accent-purple-dark dark:text-accent-purple-light
-                                 hover:border-accent-purple-dark/40 dark:hover:border-accent-purple-light/40
-                                 transition-colors duration-200"
-                    >
-                      {item}
-                    </li>
+                    <SkillPill key={item} name={item} variant="default" showIcon={true} />
                   ))}
                 </ul>
               </div>
@@ -279,12 +269,10 @@ const FeaturedProjectShowcase = ({ project, reverse = false }) => {
             </div>
 
             <div>
-              <p className="featured-project-built-heading mb-3">Tech Stack</p>
+              <p className="featured-project-built-heading mb-3">Built with</p>
               <ul className="featured-project-built-pills">
                 {stack.map((item) => (
-                  <li key={item} className="featured-project-built-pill">
-                    {item}
-                  </li>
+                  <SkillPill key={item} name={item} variant="default" showIcon={true} />
                 ))}
               </ul>
             </div>
