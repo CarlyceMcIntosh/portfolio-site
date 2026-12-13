@@ -4,20 +4,8 @@ export function scrollToSectionById(id, { behavior = 'smooth' } = {}) {
   const element = document.getElementById(id);
   if (!element) return false;
 
-  const rootStyles = getComputedStyle(document.documentElement);
-  const navbarHeightVar = rootStyles.getPropertyValue('--navbar-height').trim() || '4.5rem';
-  const rootFontSize = parseFloat(rootStyles.fontSize) || 16;
-  const navbarHeight = navbarHeightVar.endsWith('rem')
-    ? parseFloat(navbarHeightVar) * rootFontSize
-    : parseFloat(navbarHeightVar) || 72;
-
-  const elementPosition = element.getBoundingClientRect().top;
-  const offsetPosition = elementPosition + window.scrollY - navbarHeight;
-
-  window.scrollTo({
-    top: offsetPosition,
-    behavior,
-  });
+  // Honors per-element scroll-margin (e.g. GIS cards use scroll-mt-28).
+  element.scrollIntoView({ behavior, block: 'start' });
 
   return true;
 }

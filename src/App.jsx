@@ -15,24 +15,6 @@ import {
 } from './utils/scrollToSection';
 
 function HomePage() {
-  useEffect(() => {
-    const hash = window.location.hash;
-
-    if (hash) {
-      const id = hash.replace(/^#/, '');
-      scrollToSectionByIdWhenReady(id);
-    } else {
-      window.scrollTo(0, 0);
-    }
-
-    const onHashChange = () => {
-      scrollToLocationHash(window.location.hash);
-    };
-
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
-
   return (
     <>
       <Navbar />
@@ -52,14 +34,25 @@ function App() {
   const location = useLocation();
 
   useEffect(() => {
-    if (location.pathname !== '/') {
-      window.scrollTo(0, 0);
+    const hash = location.hash || window.location.hash;
+
+    if (hash) {
+      const id = hash.replace(/^#/, '');
+      scrollToSectionByIdWhenReady(id);
       return;
     }
-    if (!location.hash) {
-      window.scrollTo(0, 0);
-    }
-  }, [location.pathname]);
+
+    window.scrollTo(0, 0);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      scrollToLocationHash(window.location.hash);
+    };
+
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   return (
     <>
