@@ -4,10 +4,28 @@ import { FiArrowLeft } from 'react-icons/fi';
 import ProjectCard from '../components/ProjectCard';
 import Footer from '../components/Footer';
 import { gisProjects } from '../data/projects';
+import {
+  scrollToLocationHash,
+  scrollToSectionByIdWhenReady,
+} from '../utils/scrollToSection';
 
 const GISPage = () => {
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const hash = window.location.hash;
+
+    if (hash) {
+      const id = hash.replace(/^#/, '');
+      scrollToSectionByIdWhenReady(id);
+    } else {
+      window.scrollTo(0, 0);
+    }
+
+    const onHashChange = () => {
+      scrollToLocationHash(window.location.hash);
+    };
+
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
   return (

@@ -2,7 +2,10 @@ import ImageGallery from './ImageGallery';
 
 const ProjectCard = ({ project }) => {
   return (
-    <article className="cyber-card p-6 md:p-8 border-l-2 border-l-cyber-cyan">
+    <article
+      id={project.id}
+      className="cyber-card p-6 md:p-8 border-l-2 border-l-cyber-cyan scroll-mt-28"
+    >
       <div className="mb-5">
         <div className="flex items-baseline justify-between gap-4 mb-1 flex-wrap">
           <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">
