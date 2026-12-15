@@ -24,7 +24,7 @@ export const softwareProjects = [
     stack: ['React', 'Tailwind CSS'],
     image: null,
     github: '#',
-    demo: 'https://crystaldrewwedding.com',
+    demo: 'https://crystal-andrew-wedding.netlify.app/',
   },
   {
     id: 'ollie',

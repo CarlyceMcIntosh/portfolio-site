@@ -213,7 +213,7 @@ export const featuredProjects = [
     links: {
       viewProject: null,
       github: null,
-      demo: 'https://crystaldrewwedding.com',
+      demo: 'https://crystal-andrew-wedding.netlify.app/',
       demoLabel: 'View Live Site',
     },
   },

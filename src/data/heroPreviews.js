@@ -41,7 +41,7 @@ export const heroPreviewProjects = [
     images: [
       { src: '/images/wedding-website/landing.png', alt: 'Client wedding website landing page' },
     ],
-    demo: 'https://crystaldrewwedding.com',
+    demo: 'https://crystal-andrew-wedding.netlify.app/',
     embed: true,
     embedWidth: 1280,
     embedHeight: 800,
